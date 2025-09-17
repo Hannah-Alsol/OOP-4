@@ -1,0 +1,66 @@
+from abc import ABC, abstractmethod
+
+# Abstract base class (Polymorphism)
+class Polygon(ABC):
+    def __init__(self, name):
+        self._name = name   # Encapsulation: use protected attribute
+
+    @property
+    def name(self):
+        return self._name
+
+    @abstractmethod
+    def area(self):
+        pass
+
+
+# Rectangle class
+class Rectangle(Polygon):
+    def __init__(self, length, width):
+        super().__init__("Rectangle")
+        self._length = length
+        self._width = width
+
+    def area(self):
+        return self._length * self._width
+
+
+# Square class (inherits Rectangle)
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
+        self._name = "Square"
+
+
+# Triangle class
+class Triangle(Polygon):
+    def __init__(self, base, height):
+        super().__init__("Triangle")
+        self._base = base
+        self._height = height
+
+    def area(self):
+        return 0.5 * self._base * self._height
+
+
+# Circle class (new shape)
+class Circle(Polygon):
+    def __init__(self, radius):
+        super().__init__("Circle")
+        self._radius = radius
+
+    def area(self):
+        from math import pi
+        return pi * self._radius ** 2
+
+
+# Example usage
+shapes = [
+    Rectangle(10, 5),
+    Square(4),
+    Triangle(6, 3),
+    Circle(7)
+]
+
+for shape in shapes:
+    print(f"{shape.name} Area = {shape.area():.2f}")
